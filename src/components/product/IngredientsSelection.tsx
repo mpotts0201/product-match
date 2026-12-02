@@ -1,5 +1,6 @@
 import CardText from "@/components/text/CardText";
 import { filterGenericTags } from "@/lib/alternativesFilter";
+import { useState } from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 
 type IngredientsSelectionProps = {
@@ -8,33 +9,58 @@ type IngredientsSelectionProps = {
     onPress: (selection: string) => void;
 };
 
+const sliceLimit = 8;
+
 export default function IngredientsSelection({
     ingredients,
     selectedIngredients,
     onPress,
 }: IngredientsSelectionProps) {
-    const renderTag = (ing: string) => {
-        const selected = selectedIngredients.includes(ing);
-        return (
-            <TouchableOpacity
-                key={ing}
-                style={selected ? styles.ingredientPillSelected : styles.ingredientPillDefault}
-                onPress={() => onPress(ing)}
-            >
-                <CardText variant="body" style={selected ? { color: "white" } : {}}>
-                    {ing}
-                </CardText>
-            </TouchableOpacity>
-        );
+    const cleanedTags = filterGenericTags(ingredients);
+    const [showAll, setShowAll] = useState<boolean>(false);
+    const toggleShowMore = () => {
+        setShowAll((s) => !s);
     };
 
     const renderSelections = () => {
-        return filterGenericTags(ingredients).map((ing, i) => renderTag(ing));
+        const filteredData = cleanedTags.filter((ing, i) => {
+            if (showAll) return true;
+            else if (selectedIngredients.includes(ing)) {
+                return true;
+            } else if (i >= sliceLimit) {
+                return false;
+            }
+            return true;
+        });
+
+        return filteredData.map((ing) => {
+            const selected = selectedIngredients.includes(ing);
+            return (
+                <TouchableOpacity
+                    key={ing}
+                    style={selected ? styles.ingredientPillSelected : styles.ingredientPillDefault}
+                    onPress={() => onPress(ing)}
+                >
+                    <CardText variant="body" style={selected ? { color: "white" } : {}}>
+                        {ing}
+                    </CardText>
+                </TouchableOpacity>
+            );
+        });
     };
 
     return (
         <>
-            <CardText variant="title">Ingredients</CardText>
+            <View style={styles.titleContainer}>
+                <CardText variant="title">Ingredients</CardText>
+                {cleanedTags.length > sliceLimit ? (
+                    <TouchableOpacity onPress={toggleShowMore}>
+                        <CardText variant="subtitle" style={styles.showText}>
+                            {showAll ? "Show less" : "Show all"}
+                        </CardText>
+                    </TouchableOpacity>
+                ) : null}
+            </View>
             <View style={styles.selectionContainer}>{renderSelections()}</View>
         </>
     );
@@ -45,6 +71,16 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         flexWrap: "wrap",
         marginBottom: 15,
+    },
+    titleContainer: {
+        flexDirection: "row",
+        marginBottom: 15,
+        alignItems: "center",
+    },
+    showText: {
+        color: "green",
+        marginLeft: 15,
+        textDecorationLine: "underline",
     },
     ingredientPillDefault: {
         borderRadius: 15,
