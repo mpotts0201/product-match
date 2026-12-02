@@ -13,20 +13,25 @@ export default function IngredientsSelection({
     selectedIngredients,
     onPress,
 }: IngredientsSelectionProps) {
-    const renderSelections = () => {
-        return filterGenericTags(ingredients).map((ing, i) => {
-            const selected = selectedIngredients.includes(ing);
-            return (
-                <TouchableOpacity
-                    key={ing + i}
-                    style={selected ? styles.ingredientPillSelected : styles.ingredientPillDefault}
-                    onPress={() => onPress(ing)}
-                >
-                    <CardText variant="body">{ing}</CardText>
-                </TouchableOpacity>
-            );
-        });
+    const renderTag = (ing: string) => {
+        const selected = selectedIngredients.includes(ing);
+        return (
+            <TouchableOpacity
+                key={ing}
+                style={selected ? styles.ingredientPillSelected : styles.ingredientPillDefault}
+                onPress={() => onPress(ing)}
+            >
+                <CardText variant="body" style={selected ? { color: "white" } : {}}>
+                    {ing}
+                </CardText>
+            </TouchableOpacity>
+        );
     };
+
+    const renderSelections = () => {
+        return filterGenericTags(ingredients).map((ing, i) => renderTag(ing));
+    };
+
     return (
         <>
             <CardText variant="title">Ingredients</CardText>
@@ -54,9 +59,9 @@ const styles = StyleSheet.create({
     },
     ingredientPillSelected: {
         borderRadius: 15,
-        borderWidth: 2,
+        borderWidth: 1,
         borderColor: "green",
-        backgroundColor: "white",
+        backgroundColor: "green",
         margin: 2,
         padding: 4,
         paddingHorizontal: 8,

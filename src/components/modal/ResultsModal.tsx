@@ -40,14 +40,17 @@ export default function ResultsModal({
 }: ResultsModalProps) {
     const flatListRef = useRef<FlatList<ProductType>>(null);
     const [pillVisible, setPillVisible] = useState<boolean>(false);
-    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
 
     function onViewableItemsChanged(info: { viewableItems: ListViewToken[] }) {
         const firstItemViewable = info.viewableItems.find((item) => item.index === 0);
         const secondItemViewable = info.viewableItems.find((item) => item.index === 1);
         if (firstItemViewable && pillVisible) {
+            LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+
             setPillVisible(false);
         } else if (secondItemViewable && !firstItemViewable && !pillVisible) {
+            LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+
             setPillVisible(true);
         }
     }
@@ -123,7 +126,7 @@ export default function ResultsModal({
                         ref={flatListRef}
                         contentContainerStyle={styles.flatlistContainer}
                         data={filterAlts()}
-                        ListHeaderComponent={renderScannedProduct}
+                        ListHeaderComponent={renderScannedProduct()}
                         renderItem={renderAlternatives}
                         onViewableItemsChanged={onViewableItemsChanged}
                         viewabilityConfig={{ itemVisiblePercentThreshold: 100 }}
