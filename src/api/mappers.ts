@@ -15,6 +15,7 @@ export function mapBarcodeProduct(raw: any): Product {
         quantity: raw.quantity,
         category: raw.compared_to_category,
         traces: raw.traces_tags ?? [],
+        nutrientLevels: raw.nutrient_levels ?? {},
     };
 }
 
@@ -31,5 +32,6 @@ export function mapSearchHit(raw: any): Product {
         quantity: raw.quantity,
         category: undefined, // only needed for the scanned product
         traces: raw.traces ?? [],
+        nutrientLevels: raw.nutrient_levels ?? {},
     };
 }

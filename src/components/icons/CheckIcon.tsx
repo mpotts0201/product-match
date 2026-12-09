@@ -1,3 +1,4 @@
+import { colors } from "@/theme/colors";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { View } from "react-native";
 
@@ -6,7 +7,7 @@ export default function CheckIcon() {
         <View
             style={{
                 borderRadius: 50,
-                backgroundColor: "#2e7d32",
+                backgroundColor: colors.green,
                 width: 15,
                 height: 15,
                 alignItems: "center",

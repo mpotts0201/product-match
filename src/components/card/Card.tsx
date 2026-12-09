@@ -1,13 +1,19 @@
-import { useState } from "react";
-import { LayoutAnimation, Pressable, StyleSheet, Text, View, ViewProps } from "react-native";
+import React, { useState } from "react";
+import { LayoutAnimation, Pressable, StyleSheet, View, ViewProps } from "react-native";
 import CardText from "../text/CardText";
 
 type CardProps = ViewProps & {
     title: string;
+    expandedContent?: React.ReactNode;
     expandedToggleable?: boolean;
 };
 
-export default function Card({ title, children, expandedToggleable = true }: CardProps) {
+export default function Card({
+    title,
+    children,
+    expandedContent = null,
+    expandedToggleable = true,
+}: CardProps) {
     const [expanded, setExpanded] = useState<boolean>(!expandedToggleable);
 
     function toggleExpanded() {
@@ -25,11 +31,7 @@ export default function Card({ title, children, expandedToggleable = true }: Car
                 </CardText>
             </View>
             <View style={styles.cardBody}>{children}</View>
-            {expanded ? (
-                <View>
-                    <Text>Expanded Content</Text>
-                </View>
-            ) : null}
+            {expanded ? <View>{expandedContent}</View> : null}
         </Pressable>
     );
 }

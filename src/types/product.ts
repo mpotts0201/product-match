@@ -1,3 +1,11 @@
+export type Levels = "low" | "moderate" | "high";
+export type NutrientLevels = {
+    fat?: Levels;
+    "saturated-fat"?: Levels;
+    sugars?: Levels;
+    salt?: Levels;
+};
+
 // src/types/product.ts
 export type Product = {
     code: string;
@@ -11,4 +19,5 @@ export type Product = {
     labels: string[];
     category?: string; // for the alternatives search
     traces: string[];
+    nutrientLevels: NutrientLevels;
 };
