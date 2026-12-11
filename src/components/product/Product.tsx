@@ -1,21 +1,15 @@
 import { colors } from "@/theme/colors";
 import { Levels, Product as ProductType } from "@/types/product";
-import { Image, StyleSheet, View, ViewProps } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import Card from "../card/Card";
-import CancelIcon from "../icons/CancelIcon";
-import CheckIcon from "../icons/CheckIcon";
 import Doticon from "../icons/Doticon";
 import CardText from "../text/CardText";
+import ProductNutrition from "./ProductNutrition";
 
 type ProductProps = {
     isMainProduct?: boolean;
     product: ProductType;
     expandedToggleable: boolean;
-};
-
-type AllergenLineProps = ViewProps & {
-    includes: boolean;
-    text: string;
 };
 
 const NutrientColors = {
@@ -35,46 +29,10 @@ function NutrientLine({ title, text }: { title: string; text: Levels }) {
     );
 }
 
-function AllergenLine({ includes, text }: AllergenLineProps) {
-    return (
-        <View style={styles.cardLine}>
-            {includes ? <CheckIcon /> : <CancelIcon />}
-            <CardText style={styles.cardText} variant="body">
-                {text}
-            </CardText>
-        </View>
-    );
-}
-
 export default function Product({ product, expandedToggleable, isMainProduct }: ProductProps) {
     const expandedContent = (
-        <View style={{ marginTop: 12 }}>
-            <CardText style={{ marginLeft: 6 }} variant="subtitle">
-                Allergens
-            </CardText>
-            <CardText variant="body" style={{ marginTop: 4, marginLeft: 12, fontWeight: 600 }}>
-                Gluten
-            </CardText>
-            <View style={{ marginLeft: 18 }}>
-                {!!product?.labels ? (
-                    <AllergenLine
-                        includes={product.labels.includes("en:no-gluten")}
-                        text="Labeled as Gluten Free"
-                    />
-                ) : null}
-                {!!product?.allergens ? (
-                    <AllergenLine
-                        includes={!product.allergens.includes("en:gluten")}
-                        text="Gluten not listed as allergen"
-                    />
-                ) : null}
-                {!!product?.traces ? (
-                    <AllergenLine
-                        includes={!product.traces.includes("en:gluten")}
-                        text="No Gluten Traces Contamination"
-                    />
-                ) : null}
-            </View>
+        <View>
+            <ProductNutrition product={product} />
         </View>
     );
     return (

@@ -1,4 +1,4 @@
-import { Product } from "@/types/product";
+import { AllergenKeys, Product } from "@/types/product";
 
 export const GENERIC_TAGS = new Set([
     "cereal",
@@ -18,6 +18,8 @@ export const GENERIC_TAGS = new Set([
     "flavouring",
     "sugar",
 ]);
+
+export const ALLERGEN_BLACKLIST = new Set(["en:none"]);
 
 export function alternativesFilter(product: Product, alts: Product[]) {
     // dedupe by barcode
@@ -59,7 +61,7 @@ export function normalizeTag(tag: string): string {
         .replace(/\s+/g, "-");
 }
 
-export function formatIngredients(tag: string) {
+export function formatTag(tag: string) {
     return tag.split(":").pop();
 }
 
@@ -69,4 +71,8 @@ export function normalizeIngredientTags(tags: string[]) {
 
 export function filterGenericTags(tags: string[]) {
     return tags.filter((ing) => !GENERIC_TAGS.has(ing));
+}
+
+export function filterAllergens(tags: AllergenKeys[]) {
+    return tags.filter((tag) => !ALLERGEN_BLACKLIST.has(tag));
 }

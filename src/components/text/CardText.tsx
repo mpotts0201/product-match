@@ -1,3 +1,4 @@
+import { colors } from "@/theme/colors";
 import { StyleSheet, Text, TextProps } from "react-native";
 
 type CardTextProps = TextProps & {
@@ -8,21 +9,19 @@ export default function CardText({ variant = "body", children, style }: CardText
     return <Text style={[styles[variant], style]}>{children}</Text>;
 }
 
-const fontColor = { color: "rgba(0, 0, 0, 0.7)" };
-
 const styles = StyleSheet.create({
     body: {
-        ...fontColor,
+        color: colors.fontColor,
         fontSize: 12,
         fontWeight: 500,
     },
     title: {
-        ...fontColor,
+        color: colors.fontColor,
         fontSize: 16,
         fontWeight: 600,
     },
     subtitle: {
-        ...fontColor,
+        color: colors.fontColor,
         fontSize: 14,
         fontWeight: 500,
     },
