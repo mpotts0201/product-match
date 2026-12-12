@@ -7,6 +7,7 @@ import CardText from "../text/CardText";
 
 type ProductNutritionProps = {
     product: Product;
+    compareTo?: Product;
 };
 
 type NoneListed = "none listed";

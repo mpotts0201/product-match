@@ -1,7 +1,30 @@
 import { filterAllergens, normalizeIngredientTags } from "@/lib/alternativesFilter";
-import { Product } from "@/types/product";
+import { Nutriments, Product } from "@/types/product";
 
-// src/api/mappers.ts
+export function nutrimentMapper(raw: any): Nutriments {
+    // raw: product.nutriments obj
+    return {
+        addedSugars100g: raw["added-sugars_100g"],
+        carbohydrates100g: raw.carbohydrates_100g,
+        calories100g: raw["energy-kcal_100g"],
+        fat100g: raw.fat_100g,
+        monounsatFat100g: raw["monounsaturated-fat_100g"],
+        transFat100g: raw["trans-fat_100g"],
+        fiber100g: raw.fiber_100g,
+        polyunsatFat100g: raw["polyunsaturated-fat_100g"],
+        protein100g: raw.proteins_100g,
+        salt100g: raw.salt_100g,
+        satFat100g: raw["saturated-fat_100g"],
+        sugars100g: raw.sugars_100g,
+        calcium100g: raw.calcium_100g,
+        iron100g: raw.iron_100g,
+        potassium100g: raw.potassium_100g,
+        sodium100g: raw.sodium_100g,
+        vitaminD100g: raw["vitamin-d_100g"],
+        cholesterol100g: raw.cholesterol_100g,
+    };
+}
+
 export function mapBarcodeProduct(raw: any): Product {
     return {
         code: raw.code,
@@ -16,6 +39,7 @@ export function mapBarcodeProduct(raw: any): Product {
         category: raw.compared_to_category,
         traces: raw.traces_tags ?? [],
         nutrientLevels: raw.nutrient_levels ?? {},
+        nutriments: nutrimentMapper(raw.nutriments ?? {}),
     };
 }
 
@@ -33,5 +57,6 @@ export function mapSearchHit(raw: any): Product {
         category: undefined, // only needed for the scanned product
         traces: raw.traces ?? [],
         nutrientLevels: raw.nutrient_levels ?? {},
+        nutriments: nutrimentMapper(raw.nutriments ?? {}),
     };
 }

@@ -4,6 +4,7 @@ import { Image, StyleSheet, View } from "react-native";
 import Card from "../card/Card";
 import Doticon from "../icons/Doticon";
 import CardText from "../text/CardText";
+import ProductDailyValues from "./ProductDailyValues";
 import ProductNutrition from "./ProductNutrition";
 
 type ProductProps = {
@@ -32,6 +33,7 @@ function NutrientLine({ title, text }: { title: string; text: Levels }) {
 export default function Product({ product, expandedToggleable, isMainProduct }: ProductProps) {
     const expandedContent = (
         <View>
+            <ProductDailyValues nutriments={product.nutriments} />
             <ProductNutrition product={product} />
         </View>
     );
