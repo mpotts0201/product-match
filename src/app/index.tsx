@@ -54,17 +54,23 @@ export default function App() {
                 productLoading={productLoading}
                 altsLoading={altsLoading}
             />
-            <CameraView
-                style={styles.camera}
-                facing="back"
-                barcodeScannerSettings={{ barcodeTypes: ["upc_a", "upc_e", "ean13", "ean8"] }}
-                onBarcodeScanned={!scanning.current ? undefined : handleScan}
-            />
             {scanning.current ? (
-                <View style={styles.overlayContainer}>
-                    <Text style={styles.overlayText}>Scan a barcode</Text>
-                </View>
-            ) : null}
+                <>
+                    <CameraView
+                        style={styles.camera}
+                        facing="back"
+                        barcodeScannerSettings={{
+                            barcodeTypes: ["upc_a", "upc_e", "ean13", "ean8"],
+                        }}
+                        onBarcodeScanned={!scanning.current ? undefined : handleScan}
+                    />
+                    <View style={styles.overlayContainer}>
+                        <Text style={styles.overlayText}>Scan a barcode</Text>
+                    </View>
+                </>
+            ) : (
+                <View style={{ backgroundColor: "black", flex: 1 }} />
+            )}
         </View>
     );
 }

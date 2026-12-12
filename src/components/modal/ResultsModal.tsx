@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
         gap: 12,
-        height: "80%",
+        height: "85%",
         width: "100%",
     },
     productPillPosition: {
